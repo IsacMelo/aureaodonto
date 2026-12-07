@@ -1,0 +1,124 @@
+/* ============ 1. VARIÁVEIS (a paleta fica num lugar só) ============ */
+:root{
+  --off-white:#F4F1EB;
+  --sage:#A9B9B1;
+  --deep:#263B37;
+  --sand:#D8C7B2;
+  --text-soft:#3B5654;   /* texto secundário sobre off-white */
+  --accent-text:#4A6159; /* destaques de texto pequeno (contraste ok) */
+  --serif:'Cormorant Garamond',serif;
+  --sans:Inter,system-ui,sans-serif;
+  --radius:20px;
+  --container:1200px;
+}
+ 
+/* ============ 2. RESET E BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--off-white);color:var(--deep);font:17px/1.6 var(--sans)}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+.container{max-width:var(--container);margin:0 auto;padding:0 32px}
+section{padding:96px 0}
+ 
+/* ============ 3. COMPONENTES REUTILIZÁVEIS ============ */
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--accent-text);margin-bottom:14px}
+.title{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,48px);line-height:1.1}
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:600;font-size:16px;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--deep);color:var(--off-white)}
+.btn-sand{background:var(--sand);color:var(--deep)}
+.btn-outline{border-color:var(--deep);color:var(--deep)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+ 
+/* Animação de entrada: JS adiciona a classe .visible */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+ 
+/* ============ 4. CABEÇALHO ============ */
+.header{position:sticky;top:0;z-index:10;background:rgba(244,241,235,.92);backdrop-filter:blur(8px)}
+.header .container{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:30px;font-weight:600}
+.logo-dot{width:36px;height:36px;border-radius:50%;background:var(--sand)}
+.logo small{font:500 13px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.nav a:hover{color:var(--accent-text)}
+.menu-btn{display:none;background:none;border:1.5px solid var(--deep);color:var(--deep);border-radius:12px;padding:8px 14px;font:600 15px var(--sans);cursor:pointer}
+.header .btn{padding:12px 24px;font-size:15px}
+ 
+/* ============ 5. HERO ============ */
+.hero{padding:56px 0 96px}
+.hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,68px);line-height:1.02;margin-bottom:24px}
+.hero p.lead{max-width:480px;color:var(--text-soft);margin-bottom:36px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-art{width:100%;max-width:460px;justify-self:center}
+.hero-art svg{width:100%;height:auto;display:block}
+ 
+/* ============ 6. TRATAMENTOS (fundo escuro) ============ */
+.services{background:var(--deep);color:var(--off-white)}
+.services .eyebrow{color:var(--sand)}
+.services .title{max-width:640px;margin-bottom:56px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{border:1px solid #4A625D;border-radius:var(--radius);padding:32px;transition:background .25s,transform .25s}
+.card:hover{background:#2F4944;transform:translateY(-4px)}
+.card .num{font-family:var(--serif);font-size:34px;color:var(--sand)}
+.card h3{font-size:20px;margin:8px 0}
+.card p{color:#C9D6D3;font-size:16px}
+ 
+/* ============ 7. SOBRE ============ */
+.about .container{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.points{display:flex;flex-direction:column;gap:28px}
+.point{display:flex;gap:20px}
+.point::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--sand);border:2px solid var(--deep);margin-top:8px}
+.point h3{font-size:19px;margin-bottom:4px}
+.point p{color:var(--text-soft)}
+ 
+/* ============ 8. EQUIPE ============ */
+.team{background:var(--sage)}
+.team .eyebrow{color:var(--deep)}
+.team .title{margin-bottom:48px}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+/* Troque .avatar por <img> depois: mantenha aspect-ratio e object-fit:cover */
+.avatar{aspect-ratio:3/4;border-radius:200px 200px var(--radius) var(--radius);background:var(--off-white);display:grid;place-items:center;font-family:var(--serif);font-size:72px;color:var(--deep);margin-bottom:16px}
+.member h3{font-size:19px}
+.member p{font-size:15px}
+ 
+/* ============ 9. FAQ ============ */
+.faq .container{max-width:820px}
+.faq .title{margin-bottom:40px}
+details{border-bottom:1px solid var(--sage);padding:20px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--accent-text)}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:var(--text-soft)}
+ 
+/* ============ 10. CONTATO ============ */
+.contact{background:var(--sand)}
+.contact .container{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact .eyebrow{color:var(--deep)}
+.info{margin-top:24px;display:grid;gap:6px}
+form{background:var(--off-white);padding:36px;border-radius:var(--radius);display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--sage);border-radius:12px;background:#fff;color:var(--deep)}
+input[aria-invalid="true"]{border-color:#9B3B2E}
+.error{color:#9B3B2E;font-size:14px;font-weight:500;min-height:18px}
+ 
+/* ============ 11. RODAPÉ ============ */
+footer{background:var(--deep);color:#C9D6D3;padding:48px 0;font-size:15px}
+footer .container{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.footer-logo{font-family:var(--serif);font-size:26px;color:var(--off-white)}
+ 
+/* ============ 12. RESPONSIVO (mobile) ============ */
+@media (max-width:860px){
+  section{padding:64px 0}
+  .hero .container,.about .container,.contact .container{grid-template-columns:1fr;gap:40px}
+  .menu-btn{display:block}
+  .header .btn{display:none}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--off-white);flex-direction:column;gap:0;padding:8px 32px 20px;border-bottom:1px solid var(--sage)}
+  .nav.open{display:flex}
+  .nav a{padding:14px 0}
+}
+ 
