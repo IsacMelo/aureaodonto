@@ -44,7 +44,7 @@ section{padding:96px 0}
 .logo small{font:500 13px var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .nav{display:flex;gap:28px;font-size:15px;font-weight:500}
 .nav a:hover{color:var(--accent-text)}
-.menu-btn{display:none;background:none;border:1.5px solid var(--deep);color:var(--deep);border-radius:12px;padding:8px 14px;font:600 15px var(--sans);cursor:pointer}
+.menu-btn{display:none;background:none;border:1.5px solid var(--deep);color:var(--deep);border-radius:12px;padding:8px 14px;min-height:44px;font:600 15px var(--sans);cursor:pointer}
 .header .btn{padding:12px 24px;font-size:15px}
  
 /* ============ 5. HERO ============ */
@@ -60,7 +60,7 @@ section{padding:96px 0}
 .services{background:var(--deep);color:var(--off-white)}
 .services .eyebrow{color:var(--sand)}
 .services .title{max-width:640px;margin-bottom:56px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px}
 .card{border:1px solid #4A625D;border-radius:var(--radius);padding:32px;transition:background .25s,transform .25s}
 .card:hover{background:#2F4944;transform:translateY(-4px)}
 .card .num{font-family:var(--serif);font-size:34px;color:var(--sand)}
@@ -79,7 +79,7 @@ section{padding:96px 0}
 .team{background:var(--sage)}
 .team .eyebrow{color:var(--deep)}
 .team .title{margin-bottom:48px}
-.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:32px}
 /* Troque .avatar por <img> depois: mantenha aspect-ratio e object-fit:cover */
 .avatar{aspect-ratio:3/4;border-radius:200px 200px var(--radius) var(--radius);background:var(--off-white);display:grid;place-items:center;font-family:var(--serif);font-size:72px;color:var(--deep);margin-bottom:16px}
 .member h3{font-size:19px}
@@ -102,9 +102,10 @@ details p{margin-top:12px;color:var(--text-soft)}
 .info{margin-top:24px;display:grid;gap:6px}
 form{background:var(--off-white);padding:36px;border-radius:var(--radius);display:grid;gap:18px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--sage);border-radius:12px;background:#fff;color:var(--deep)}
+input,select,textarea{width:100%;min-width:0;font:inherit;padding:13px 14px;border:1.5px solid var(--sage);border-radius:12px;background:#fff;color:var(--deep)}
 input[aria-invalid="true"]{border-color:#9B3B2E}
 .error{color:#9B3B2E;font-size:14px;font-weight:500;min-height:18px}
+.form-status{font-size:15px;color:var(--text-soft);min-height:0}
  
 /* ============ 11. RODAPÉ ============ */
 footer{background:var(--deep);color:#C9D6D3;padding:48px 0;font-size:15px}
@@ -114,7 +115,7 @@ footer .container{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-bet
 /* ============ 12. RESPONSIVO (mobile) ============ */
 @media (max-width:860px){
   section{padding:64px 0}
-  .hero .container,.about .container,.contact .container{grid-template-columns:1fr;gap:40px}
+  .hero .container,.about .container,.contact .container{grid-template-columns:minmax(0,1fr);gap:40px}
   .menu-btn{display:block}
   .header .btn{display:none}
   .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--off-white);flex-direction:column;gap:0;padding:8px 32px 20px;border-bottom:1px solid var(--sage)}
@@ -122,3 +123,18 @@ footer .container{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-bet
   .nav a{padding:14px 0}
 }
  
+/* Telas bem estreitas: cabe logo + botão Menu sem transbordar */
+@media (max-width:480px){
+  .container{padding:0 20px}
+  .header .container{gap:12px}
+  .logo{font-size:26px;gap:10px;white-space:nowrap}
+  .logo-dot{width:32px;height:32px}
+  .logo small{font-size:12px;letter-spacing:.14em}
+  .nav{padding:8px 20px 20px}
+}
+@media (max-width:360px){
+  .logo{font-size:23px;gap:8px}
+  .logo-dot{width:28px;height:28px}
+  .logo small{font-size:10px;letter-spacing:.1em}
+}
+
